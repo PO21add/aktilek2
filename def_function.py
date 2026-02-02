@@ -1,16 +1,17 @@
-def curse(weapon_damage):
-    lesser_cursed = weapon_damage * 0.5
-    greater_cursed = weapon_damage * 0.25
-    return lesser_cursed, greater_cursed
-def test(weapon_damage):
-    print("Базовый урон оружия:", float(weapon_damage))
-    print(("Накладываем проклятие..."))
-    lesser_cursed, greater_cursed = curse(weapon_damage)
-    print("С малым проклятием урон:", float(lesser_cursed), "ед.")
-    print("С большим проклятие урон:", float(greater_cursed))
-print("=====================================")
+def enchant_and_attack(target_health, damage, weapon):
+    enchanted_damage = damage * 2
+    new_health = target_health - enchanted_damage
+    enchanted_weapon = f"enchanded {weapon}"
+    return enchanted_weapon, new_health
+def  test(target_health, damage, weapon):
+    print(f"У цели {target_health} здоровья")
+    print(f"Базовый урон оружия {weapon}: {damage}... Зачаровываем и атакуем")
+    enchanted_weapon , new_health = enchant_and_attack(target_health, damage, weapon)
+    print(f"Цель была атакована оружием: {enchanted_weapon}")
+    print(f"У цели  осталось {new_health} здоровья")
+    print("=====================================")
 def main():
-    test(100)
-    test(500)
-    test(1000)
+    test(100,50, "sword")
+    test(500,100, "axe")
+    test(1000, 250,"bow")
 main()
